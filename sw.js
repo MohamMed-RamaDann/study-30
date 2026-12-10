@@ -1,5 +1,5 @@
 /* offline shell + cached thumbnails */
-var CACHE = 'n8n30-v6';
+var CACHE = 'n8n30-v8';
 var CORE = [
   './', './index.html', './manifest.webmanifest',
   './assets/style.css', './assets/data.js', './assets/app1.js', './assets/app2.js',

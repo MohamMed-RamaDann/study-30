@@ -49,3 +49,35 @@
 .empty b { display: block; color: var(--ink); font-size: 14.5px; line-height: 22px; margin-bottom: 4px; }
 .mini-stats.is-empty .mini span { color: var(--ink-2); }
 .mini-stats.is-empty .mini b { color: var(--ink); }
+
+/* ---------- نفس قصير + نقاط ٢٥ دقيقة ---------- */
+.tl-item.k-micro { padding-block: 4px; }
+.tl-item.k-micro .tl-dot { width: 10px; height: 10px; inset-inline-start: 7px; top: 14px; background: #7fd1c1; box-shadow: 0 0 0 3px rgba(127,209,193,.15); }
+.tl-item.k-micro .tl-time { color: #8fe0d0; font-size: 11px; }
+.tl-item.k-micro .tl-label { font-size: 12px; color: var(--ink-2); }
+.tl-item.k-micro .tl-note { font-size: 11px; }
+.vmark {
+  display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center;
+  margin: 6px 0 2px; padding: 6px 9px; border-radius: 9px;
+  background: rgba(127,209,193,.1); box-shadow: inset 0 0 0 1px rgba(127,209,193,.28);
+  font-size: 11.5px; line-height: 17px; color: var(--ink-2);
+}
+.vmark span { color: #8fe0d0; font-weight: 800; }
+/* ---------- كارت التثبيت ---------- */
+.install-steps { margin: 6px 0 12px; padding-inline-start: 18px; }
+.install-steps li { font-size: 13px; line-height: 22px; margin-bottom: 7px; color: var(--ink-2); }
+.install-steps li b { color: var(--ink); }
+.install-card { box-shadow: inset 0 0 0 1px rgba(232,162,74,.35); }
+
+/* ---------- الطباعة: المراحل والنفس القصير ---------- */
+@media print {
+  .ph-divider { background: #fff !important; border-color: #cdbba6 !important; }
+  .ph-divider b { color: #6b4a22 !important; }
+  .ph-divider span { color: #4f4f4f !important; }
+  .vmark { background: #f1faf7 !important; box-shadow: inset 0 0 0 1px #8fcfc1 !important; color: #333 !important; }
+  .vmark span { color: #17685b !important; }
+  .tl-item.k-micro .tl-time { color: #17685b !important; }
+  .tl-item.k-micro .tl-label { color: #333 !important; }
+  .install-steps li { color: #333 !important; }
+  .install-steps li b { color: #111 !important; }
+}

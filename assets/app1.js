@@ -113,12 +113,15 @@
     var last = !split || v.part === v.parts;
     var meta = split
       ? 'الجزء ' + v.part + ' من ' + v.parts + ' · ' + winSpan(v.start, v.end) + ' · ' + fmtDur(v.minutes)
-      : winSpan(v.start, v.end) + ' · فيديو ' + fmtDur(v.watch) + ' + تنفيذ ' + fmtDur(v.do);
+      : winSpan(v.start, v.end) + ' · فيديو ' + fmtDur(v.watch);
+    var marks = (v.marks || []).map(function (m) {
+      return '<div class="vmark"><span>عند <bdi>' + m.label.replace('دقيقة ', '') + '</bdi> دقيقة</span>قف، خد نفس، وارجع لنفس المكان</div>';
+    }).join('');
     return '<div class="vid' + (done ? ' is-done' : '') + '">' +
       '<img class="vid-thumb" loading="lazy" src="assets/thumbs/' + thumb[v.id] + '.jpg" alt="" width="96" height="54">' +
       '<div class="vid-body"><div class="vid-top"><span class="vid-badge">' + badge(l) + '</span>' +
       '<span class="vid-title">' + mix(l.t) + '</span></div>' +
-      '<div class="vid-meta">' + meta + '</div>' +
+      '<div class="vid-meta">' + meta + '</div>' + marks +
       '<p class="vid-x">' + mix(l.x) + '</p>' +
       '<div class="vid-actions"><a class="btn-open" href="' + esc(l.url) + '" target="_blank" rel="noreferrer">افتح الفيديو</a>' +
       (last ? '<button type="button" class="btn-tick' + (done ? ' is-done' : '') + '" data-act="les" data-id="' + v.id + '" aria-pressed="' + done + '">' + (done ? 'خلصته ✓' : 'علّم') + '</button>'
@@ -222,7 +225,8 @@
       '<div class="rest2">' +
       '<div class="rest-card no-phone"><b>راحة بعد كل قعدة · 12 دقيقة</b><ol><li>الموبايل في أوضة تانية أو في الدرج.</li><li>مية كاملة، وبص من الشباك، ومشي شوية في البيت.</li></ol></div>' +
       '<div class="rest-card phone"><b>وقت الموبايل · نص ساعة</b><ol><li>ميعاده 9:05 م، بعد آخر سطر في قعدة Upwork.</li><li>مؤقت واحد. خلص، الموبايل يبعد.</li></ol></div></div>' +
-      (next ? '<div class="callout"><b>بكرة: يوم ' + next.n + '</b>' + next.wd + ' ' + next.label + ' · ' + vids(next.lessons.length) + ' · ' + fmtDur(next.total + next.review + 60) + '. أول فيديو: ' + mix(byId[next.lessons[0]].t) + '</div>' : '');
+      (next ? '<div class="callout"><b>بكرة: يوم ' + next.n + '</b>' + next.wd + ' ' + next.label + ' · ' + vids(next.lessons.length) + ' · ' + fmtDur(next.total + next.review + 60) + '. أول فيديو: ' + mix(byId[next.lessons[0]].t) + '</div>' : '') +
+      '<div class="sec" id="install-sec">' + (window.SITE && window.SITE.installCard ? window.SITE.installCard() : '') + '</div>';
   }
 
   /* ---------- plan ---------- */
