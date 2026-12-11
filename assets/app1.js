@@ -112,7 +112,7 @@
     var split = v.parts > 1;
     var last = !split || v.part === v.parts;
     var meta = split
-      ? 'الجزء ' + v.part + ' من ' + v.parts + ' · ' + winSpan(v.start, v.end) + ' · ' + fmtDur(v.minutes)
+      ? 'الجزء ' + v.part + ' من ' + v.parts + ' · ' + winSpan(v.start, v.end) + ' · ' + fmtDur(v.watch)
       : winSpan(v.start, v.end) + ' · فيديو ' + fmtDur(v.watch);
     var marks = (v.marks || []).map(function (m) {
       return '<div class="vmark"><span>عند <bdi>' + m.label.replace('دقيقة ', '') + '</bdi> دقيقة</span>قف، خد نفس، وارجع لنفس المكان</div>';
@@ -139,6 +139,20 @@
       '<button type="button" class="btn-tick' + (done ? ' is-done' : '') + '" data-act="up" data-id="' + v.id + '" aria-pressed="' + done + '">' + (done ? 'خلصته ✓' : 'علّم') + '</button>' +
       '</div></div></div>';
   }
+  function roundHTML(r, num) {
+    if (r.type === 'break') {
+      return '<div class="rnd rnd-break"><b>نفس قصير · ' + fmtDur(r.minutes) + '</b>' +
+        '<span>' + win(r.start, r.end) + ' · قوم من الكرسي، مية، وبص من الشباك</span></div>';
+    }
+    if (r.type === 'do') {
+      return '<div class="rnd rnd-do"><div class="rnd-head"><b>جولة ' + num + ' · تنفيذ</b>' +
+        '<span>' + win(r.start, r.end) + ' · ' + fmtDur(r.minutes) + '</span></div>' +
+        '<p class="rnd-task">' + mix(r.task) + '</p></div>';
+    }
+    return '<div class="rnd rnd-watch"><div class="rnd-head"><b>جولة ' + num + ' · فيديو</b>' +
+      '<span>' + win(r.start, r.end) + ' · ' + fmtDur(r.minutes) + '</span></div>' +
+      r.videos.map(videoHTML).join('') + '</div>';
+  }
   var PHASES = [
     ['morning', 'صباح', 'من 8:30 لحد الظهر'],
     ['mid', 'وسط اليوم', 'الظهر والغدا والقعدة التانية'],
@@ -161,13 +175,13 @@
       }
       var cls = 'tl-item k-' + it.kind + ' ph-' + p;
       if (it.kind === 'block') {
+        var rn = 0;
         out += '<li class="' + cls + '"><span class="tl-dot"></span>' +
           '<span class="tl-time">' + win(it.start, it.end) + '</span>' +
           '<div class="tl-block-head"><b>' + it.name + '</b><span class="tl-note">' + fmtDur(it.end - it.start) + '</span></div>' +
-          it.items.map(function (v) {
-            if (v.kind === 'video') return videoHTML(v);
-            return '<div class="tl-card"><b>مراجعة ' + fmtDur(v.minutes) + '</b>' + win(v.start, v.end) + ' · أعد بناء أضعف حاجة من اليومين اللي فاتوا من غير ما تبص.</div>';
-          }).join('') + '</li>';
+          '<div class="tl-sub">' + it.nRounds + ' جولات · ' + fmtDur(it.watch) + ' فيديو + ' + fmtDur(it.doing) + ' تنفيذ</div>' +
+          it.rounds.map(function (r) { if (r.type !== 'break') rn++; return roundHTML(r, rn); }).join('') +
+          '</li>';
         return;
       }
       if (it.kind === 'upwork') {
@@ -223,7 +237,7 @@
       '<div class="card"><div class="card-head"><b>يومك بالساعة</b><span>' + d.wd + ' ' + d.label + '</span></div>' +
       dayExtras(d) + dayCardHTML(d, true) + '</div>' +
       '<div class="rest2">' +
-      '<div class="rest-card no-phone"><b>راحة بعد كل قعدة · 12 دقيقة</b><ol><li>الموبايل في أوضة تانية أو في الدرج.</li><li>مية كاملة، وبص من الشباك، ومشي شوية في البيت.</li></ol></div>' +
+      '<div class="rest-card no-phone"><b>نفس قصير · 5 دقايق بعد كل جولة</b><ol><li>قوم من الكرسي، مية، وبص من الشباك.</li><li>الموبايل في أوضة تانية. الراحة الكبيرة بين القعدات أطول: مشي وتنفس.</li></ol></div>' +
       '<div class="rest-card phone"><b>وقت الموبايل · نص ساعة</b><ol><li>ميعاده 9:05 م، بعد آخر سطر في قعدة Upwork.</li><li>مؤقت واحد. خلص، الموبايل يبعد.</li></ol></div></div>' +
       (next ? '<div class="callout"><b>بكرة: يوم ' + next.n + '</b>' + next.wd + ' ' + next.label + ' · ' + vids(next.lessons.length) + ' · ' + fmtDur(next.total + next.review + 60) + '. أول فيديو: ' + mix(byId[next.lessons[0]].t) + '</div>' : '') +
       '<div class="sec" id="install-sec">' + (window.SITE && window.SITE.installCard ? window.SITE.installCard() : '') + '</div>';
